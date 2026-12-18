@@ -8,6 +8,7 @@
 #![allow(clippy::doc_markdown)]
 
 pub mod error;
+pub mod fargo3d;
 pub mod units;
 
 pub use error::Result;

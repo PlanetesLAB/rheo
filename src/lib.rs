@@ -10,6 +10,7 @@
 pub mod athena;
 pub mod error;
 pub mod fargo3d;
+pub mod ramses;
 pub mod units;
 
 pub use error::Result;

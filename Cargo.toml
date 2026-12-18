@@ -1,9 +1,19 @@
 [package]
-name = "athers"
+name = "rheo"
 version = "0.1.0"
 edition = "2024"
+license = "MIT"
+publish = false
+documentation = "https://docs.planeteslab.org/rheo/"
 
 [dependencies]
-hdf5-metno = "0.12.3"
+codata = "0.2.2"
+hdf5-metno = { version = "0.15.3", features = ["static"] }
 ndarray = "0.17.2"
-num-complex = "0.4.6"
+planetes-ext = { git = "https://github.com/PlanetesLAB/planetes-ext.git", tag = "v1.15.2", features = [
+    "ndarray",
+] }
+thiserror = "2.0.21"
+
+[lints.clippy]
+pedantic = "warn"

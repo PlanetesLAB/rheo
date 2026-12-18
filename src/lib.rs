@@ -7,6 +7,7 @@
 )]
 #![allow(clippy::doc_markdown)]
 
+pub mod athena;
 pub mod error;
 pub mod fargo3d;
 pub mod units;

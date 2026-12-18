@@ -1,4 +1,3 @@
-# athers
+# rheo
 
-A port of `athena_read.py` and `rixin_rw.py` to read and analyze data from `athena++`,
-with focus on performance.
+Readers for `athena++`, `fargo3d` and `ramses` (magneto-)hydrodynamical codes.

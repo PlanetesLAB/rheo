@@ -1,0 +1,20 @@
+name: release
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    uses: PlanetesLAB/release-workflows/.github/workflows/release.yml@v1
+    with:
+      manifest: Cargo.toml
+      tag-prefix: v
+      apt-packages: "cmake"
+      test-command: cargo test --all-features
+    secrets:
+      DEPS_TOKEN: ${{ secrets.DEPS_TOKEN }}

@@ -8,7 +8,7 @@ documentation = "https://docs.planeteslab.org/rheo/"
 
 [dependencies]
 codata = "0.2.2"
-hdf5-metno = { version = "0.15.3", features = ["static"] }
+hdf5-metno = { version = "0.15.5", features = ["static"] }
 ndarray = "0.17.2"
 planetes-ext = { git = "https://github.com/PlanetesLAB/planetes-ext.git", tag = "v1.15.2", features = [
     "ndarray",

@@ -165,29 +165,3 @@ impl Parameters {
         self.entries.is_empty()
     }
 }
-
-#[cfg(test)]
-mod tests {
-    use super::Parameters;
-
-    #[test]
-    fn parses_tabs_comments_and_types() {
-        let sample = "\
-# comment line
-NX\t256
-Ny    128 # inline comment
-COORDINATES\tcartesian
-DT\t3.38e11
-PERIODICY\t1
-PERIODICZ\tNo
-";
-        let params = Parameters::parse(sample).unwrap();
-        assert_eq!(params.require_usize("nx").unwrap(), 256);
-        assert_eq!(params.require_usize("NY").unwrap(), 128);
-        assert_eq!(params.require_str("coordinates").unwrap(), "cartesian");
-        assert!((params.require_f64("DT").unwrap() - 3.38e11).abs() < 1.0);
-        assert_eq!(params.get_bool("periodicy").unwrap(), Some(true));
-        assert_eq!(params.get_bool("periodicz").unwrap(), Some(false));
-        assert_eq!(params.get("missing"), None);
-    }
-}

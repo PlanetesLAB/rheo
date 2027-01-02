@@ -187,39 +187,3 @@ fn parse_macro_line(line: &str, summary: &mut Summary) {
         summary.macros.insert(name.to_string(), val);
     }
 }
-
-#[cfg(test)]
-mod tests {
-    use super::Summary;
-
-    #[test]
-    fn parses_maitrey_box_summary_excerpt() {
-        let text = "\
-==============================
-COMPILATION OPTION SECTION:
-==============================
--DBIGMEM -DCGS -DPARALLEL -DGPU -DNFLUIDS=1 -DX -DY -DZ -DCARTESIAN -DISOTHERMAL
-Ghost layer sizes: NGHX=0\tNGHY=3\tNGHZ=3
-
-==============================
-OUTPUT SPECIFIC SECTION:
-==============================
-OUTPUT 80 at simulation time 2.704e+13 (2026-12-11 14:34:09)
-
-==============================
-PREPROCESSOR MACROS SECTION:
-==============================
-R0 = ((5.2*1.49597871e13)) = 7.77909e+13
-G = (6.674e-8) = 6.674e-08
-";
-        let s = Summary::parse(text);
-        assert_eq!(s.output_index, Some(80));
-        assert!((s.time.unwrap() - 2.704e13).abs() < 1e7);
-        assert!(s.is_cgs());
-        assert!(s.is_isothermal());
-        assert!(!s.is_float32());
-        assert_eq!(s.flag_value("NFLUIDS"), Some("1"));
-        assert_eq!(s.ghosts, Some([0, 3, 3]));
-        assert!((s.macro_value("G").unwrap() - 6.674e-8).abs() < 1e-14);
-    }
-}

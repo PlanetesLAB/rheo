@@ -191,36 +191,3 @@ fn parse_value(raw: &str) -> AthinputValue {
     }
     AthinputValue::Text(raw.to_string())
 }
-
-#[cfg(test)]
-mod tests {
-    use super::Athinput;
-    use super::AthinputValue;
-
-    #[test]
-    fn parses_blocks_comments_and_types() {
-        let text = "\
-<comment>
-problem = disk infall
-
-<mesh>
-nx1 = 64 # radial zones
-x1min = 0.5
-x1max = 5.0
-x1rat = 1.02
-ix1_bc = outflow
-
-<time>
-tlim = 100.0
-";
-        let inp = Athinput::parse(text).unwrap();
-        assert_eq!(inp.get_str("comment", "problem"), Some("disk infall"));
-        assert_eq!(inp.get_usize("mesh", "nx1"), Some(64));
-        assert!((inp.get_f64("mesh", "x1min").unwrap() - 0.5).abs() < 1e-15);
-        assert_eq!(
-            inp.get("mesh", "ix1_bc"),
-            Some(&AthinputValue::Text("outflow".to_string()))
-        );
-        assert!((inp.get_f64("time", "tlim").unwrap() - 100.0).abs() < 1e-15);
-    }
-}

@@ -229,28 +229,3 @@ fn span(bounds: Option<(i64, i64)>) -> Result<usize> {
     usize::try_from(hi - lo + 1)
         .map_err(|_| RheoError::parse_msg("invalid index range in .tab table"))
 }
-
-#[cfg(test)]
-mod tests {
-    use super::Tab;
-
-    #[test]
-    fn parses_2d_tab_file() {
-        let text = "\
-# Athena++ data at time=1.25  cycle=10  variables=prim
-# i x1v j x2v rho press
-0 0.5 0 0.25 1.0 2.0
-1 1.5 0 0.25 1.1 2.1
-0 0.5 1 0.75 1.2 2.2
-1 1.5 1 0.75 1.3 2.3
-";
-        let tab = Tab::parse(text).unwrap();
-        assert!((tab.time - 1.25).abs() < 1e-15);
-        assert_eq!(tab.cycle, 10);
-        assert_eq!(tab.dimensions, 2);
-        let rho = tab.get("rho").unwrap();
-        assert_eq!(rho.dim(), (1, 2, 2));
-        assert!((rho[[0, 1, 0]] - 1.2).abs() < 1e-15);
-        assert!((rho[[0, 1, 1]] - 1.3).abs() < 1e-15);
-    }
-}

@@ -140,7 +140,8 @@ impl Info {
 ///
 /// Supports both modern comma-separated descriptors (`1, density, d`) and legacy
 /// `variable # 1: density` lines.
-pub(crate) fn parse_hydro_descriptor(text: &str) -> Vec<String> {
+#[must_use]
+pub fn parse_hydro_descriptor(text: &str) -> Vec<String> {
     let mut vars = Vec::new();
     for raw_line in text.lines() {
         let line = raw_line.trim();
@@ -184,69 +185,4 @@ pub(crate) fn default_hydro_variable_names(ndim: usize, nvar: usize) -> Vec<Stri
         scalar_idx += 1;
     }
     names
-}
-
-#[cfg(test)]
-mod tests {
-    use super::Info;
-    use super::parse_hydro_descriptor;
-
-    #[test]
-    fn parses_info_txt_and_unit_scale() {
-        let text = "\
-ncpu        =          4
-ndim        =          3
-levelmin    =          6
-levelmax    =         12
-ngridmax    =     500000
-nstep_coarse=        120
-
-boxlen      =  1.000000000000000E+00
-time        =  2.500000000000000E-01
-aexp        =  1.000000000000000E+00
-H0          =  1.000000000000000E+00
-omega_m     =  1.000000000000000E+00
-omega_l     =  0.000000000000000E+00
-omega_k     =  0.000000000000000E+00
-omega_b     =  0.000000000000000E+00
-unit_l      =  3.085677581491367E+18
-unit_d      =  1.000000000000000E-20
-unit_t      =  1.000000000000000E+13
-
-ordering type=hilbert
-   DOMAIN   ind_min                 ind_max
-       1   0.000000000000000E+00   1.000000000000000E+00
-";
-        let info = Info::parse(text).unwrap();
-        assert_eq!(info.ncpu, 4);
-        assert_eq!(info.ndim, 3);
-        assert_eq!(info.levelmax, 12);
-        assert_eq!(info.ordering, "hilbert");
-        let scale = info.unit_scale().unwrap();
-        assert!((scale.density_g_cm3() - 1.0e-20).abs() / 1.0e-20 < 1e-12);
-    }
-
-    #[test]
-    fn parses_modern_hydro_file_descriptor() {
-        let desc = "\
-# version: 1
-# ivar, variable_name, variable_type
-1, density, d
-2, velocity_x, d
-3, velocity_y, d
-4, velocity_z, d
-5, B_x_left, d
-6, B_y_left, d
-7, B_z_left, d
-8, B_x_right, d
-9, B_y_right, d
-10, B_z_right, d
-11, pressure, d
-";
-        let vars = parse_hydro_descriptor(desc);
-        assert_eq!(vars.len(), 11);
-        assert_eq!(vars[0], "density");
-        assert_eq!(vars[4], "B_x_left");
-        assert_eq!(vars[10], "pressure");
-    }
 }

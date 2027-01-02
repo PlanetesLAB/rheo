@@ -190,32 +190,3 @@ fn prune_restart_branches(rows: &mut Vec<Vec<f64>>) {
     }
     *rows = pruned;
 }
-
-#[cfg(test)]
-mod tests {
-    use super::Hst;
-
-    #[test]
-    fn prunes_overlapping_restart_branches() {
-        let text = "\
-# Athena++ history data
-# [1]=time  [2]=dt  [3]=mass
-0.0 0.1 1.0
-1.0 0.1 1.1
-2.0 0.1 1.2
-1.0 0.1 1.15
-2.0 0.1 1.25
-3.0 0.1 1.35
-";
-        let hst = Hst::parse(text, true).unwrap();
-        assert_eq!(hst.len(), 4);
-        let t = hst.time().unwrap();
-        let m = hst.get("mass").unwrap();
-        assert!((t[1] - 1.0).abs() < 1e-15);
-        assert!((m[1] - 1.15).abs() < 1e-15);
-        assert!((m[3] - 1.35).abs() < 1e-15);
-
-        let raw = Hst::parse(text, false).unwrap();
-        assert_eq!(raw.len(), 6);
-    }
-}

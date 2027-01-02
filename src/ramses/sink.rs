@@ -133,24 +133,3 @@ impl Sink {
         Ok(sinks)
     }
 }
-
-#[cfg(test)]
-mod tests {
-    use super::Sink;
-
-    #[test]
-    fn parses_standard_sink_csv() {
-        let csv = "\
- # id,msink,x,y,z,vx,vy,vz,lx,ly,lz,tform,acc_rate,del_mass,rho_gas,cs**2,etherm,vx_gas,vy_gas,vz_gas,mbh,dmfsink,level
- # 1,m,l,l,l,l t**-1,l t**-1,l t**-1,m l**2 t**-1,m l**2 t**-1,m l**2 t**-1,t,m t**-1,m,m l**-3,l**2 t**-2,m l**2 t**-2,l t**-1,l t**-1,l t**-1,m,m,1
-         1, 1.0000000000000000E+00, 5.0E-01, 5.0E-01, 5.0E-01, 1.0E-02, -2.0E-02, 3.0E-02, 0.0, 0.0, 1.0, 1.0E-01, 1.0E-05, 1.0E-07, 1.0E+02, 4.0E-02, 6.0E-02, 0.0, 0.0, 0.0, 0.0, 0.0,        12
-";
-        let sinks = Sink::parse_csv(csv).unwrap();
-        assert_eq!(sinks.len(), 1);
-        assert_eq!(sinks[0].id, 1);
-        assert!((sinks[0].mass - 1.0).abs() < 1e-15);
-        assert!((sinks[0].position[0] - 0.5).abs() < 1e-15);
-        assert!((sinks[0].velocity[1] + 0.02).abs() < 1e-15);
-        assert_eq!(sinks[0].level, Some(12));
-    }
-}
